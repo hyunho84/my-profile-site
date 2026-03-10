@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이현호 - Wiring Harness 설계 포트폴리오</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-950 text-white">
+    <!-- Navbar -->
+    <nav id="navbar" class="fixed w-full top-0 z-50 transition-all duration-300 bg-slate-950/80 backdrop-blur-md border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo -->
+                <div class="text-3xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+                    이현호
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex space-x-8">
+                    <a href="#about" class="text-gray-300 hover:text-blue-400 transition-colors duration-200 text-sm font-medium">About me</a>
+                    <a href="#projects" class="text-gray-300 hover:text-blue-400 transition-colors duration-200 text-sm font-medium">Projects</a>
+                    <a href="#skills" class="text-gray-300 hover:text-blue-400 transition-colors duration-200 text-sm font-medium">Skills</a>
+                    <a href="#contact" class="text-gray-300 hover:text-blue-400 transition-colors duration-200 text-sm font-medium">Contact me</a>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 rounded-lg hover:bg-slate-800 transition-colors">
+                    <svg class="w-6 h-6 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden pb-4">
+                <a href="#about" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors text-sm">About me</a>
+                <a href="#projects" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors text-sm">Projects</a>
+                <a href="#skills" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors text-sm">Skills</a>
+                <a href="#contact" class="block py-2 text-gray-300 hover:text-blue-400 transition-colors text-sm">Contact me</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="relative pt-20 min-h-screen flex items-center justify-center bg-gradient-to-br from-slate-950 via-slate-900 to-slate-950 overflow-hidden">
+        <!-- Background Elements -->
+        <div class="absolute inset-0 opacity-20">
+            <div class="absolute top-20 left-10 w-72 h-72 bg-blue-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+            <div class="absolute bottom-20 right-10 w-72 h-72 bg-purple-600 rounded-full mix-blend-multiply filter blur-3xl opacity-20"></div>
+        </div>
+
+        <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                <!-- Left Content -->
+                <div>
+                    <p class="text-gray-400 text-lg mb-2 font-medium">Hi, I am</p>
+                    <h1 class="text-5xl lg:text-6xl font-bold mb-6">
+                        <span class="text-white">이현호</span>
+                    </h1>
+                    <p class="text-gray-300 text-lg mb-8 leading-relaxed max-w-lg">
+                        Wiring Harness 설계 전문가로 14년의 경력을 통해 자동화 산업과 전자 제품 분야에서 정밀한 배선 시스템을 설계하고 구현합니다.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4">
+                        <a href="#projects" class="px-8 py-3 bg-blue-600 hover:bg-blue-700 text-white font-semibold rounded-lg transition-colors duration-200 text-center">
+                            포트폴리오 보기
+                        </a>
+                        <a href="#contact" class="px-8 py-3 border border-gray-600 text-white hover:border-blue-400 hover:text-blue-400 font-semibold rounded-lg transition-colors duration-200 text-center">
+                            연락하기
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Right Content - Decorative -->
+                <div class="hidden lg:flex justify-center items-center">
+                    <div class="relative w-full h-96 flex items-center justify-center">
+                        <!-- Circuit pattern background -->
+                        <svg class="absolute inset-0 w-full h-full opacity-30" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                            <g stroke="url(#grad)" stroke-width="2" fill="none">
+                                <circle cx="80" cy="100" r="8"/>
+                                <circle cx="160" cy="80" r="8"/>
+                                <circle cx="240" cy="120" r="8"/>
+                                <circle cx="320" cy="100" r="8"/>
+                                <circle cx="100" cy="200" r="8"/>
+                                <circle cx="200" cy="180" r="8"/>
+                                <circle cx="300" cy="220" r="8"/>
+                                <circle cx="80" cy="300" r="8"/>
+                                <circle cx="200" cy="320" r="8"/>
+                                <circle cx="320" cy="300" r="8"/>
+
+                                <line x1="80" y1="100" x2="160" y2="80"/>
+                                <line x1="160" y1="80" x2="240" y2="120"/>
+                                <line x1="240" y1="120" x2="320" y2="100"/>
+                                <line x1="100" y1="200" x2="200" y2="180"/>
+                                <line x1="200" y1="180" x2="300" y2="220"/>
+                                <line x1="80" y1="100" x2="100" y2="200"/>
+                                <line x1="160" y1="80" x2="200" y2="180"/>
+                                <line x1="200" y1="180" x2="80" y2="300"/>
+                                <line x1="300" y1="220" x2="320" y2="300"/>
+                                <line x1="200" y1="320" x2="320" y2="300"/>
+                            </g>
+                            <defs>
+                                <linearGradient id="grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:rgb(96,165,250);stop-opacity:1" />
+                                    <stop offset="100%" style="stop-color:rgb(168,85,247);stop-opacity:1" />
+                                </linearGradient>
+                            </defs>
+                        </svg>
+
+                        <!-- Gradient overlay circle -->
+                        <div class="absolute inset-0 bg-gradient-to-br from-purple-600/20 to-blue-600/20 rounded-full blur-3xl"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center">About me</h2>
+
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+                <!-- About Text -->
+                <div>
+                    <div class="bg-slate-800/50 border border-slate-700 rounded-xl p-8 backdrop-blur-sm">
+                        <div class="flex items-start gap-4 mb-4">
+                            <div class="text-blue-400 text-2xl font-bold">👤</div>
+                            <div>
+                                <p class="text-gray-300 leading-relaxed">
+                                    14년의 경험을 바탕으로 고품질의 Wiring Harness 설계 및 제작 솔루션을 제공합니다. 자동화 산업과 전자 제품 분야에서 정밀한 배선 시스템을 설계하고 구현하는 데 전문성을 가지고 있습니다.
+                                </p>
+                                <p class="text-gray-300 leading-relaxed mt-4">
+                                    최신 CAD 도구와 설계 기법을 활용하여 효율적이고 신뢰성 높은 배선 솔루션을 제작합니다.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Stats Grid -->
+                <div class="grid grid-cols-2 gap-6">
+                    <div class="bg-gradient-to-br from-slate-800/50 to-slate-700/30 border border-slate-700 rounded-xl p-6 backdrop-blur-sm hover:border-blue-500/50 transition-colors">
+                        <div class="text-4xl font-bold text-blue-400 mb-2">14+</div>
+                        <p class="text-gray-400 text-sm">Years of Experience</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-800/50 to-slate-700/30 border border-slate-700 rounded-xl p-6 backdrop-blur-sm hover:border-purple-500/50 transition-colors">
+                        <div class="text-4xl font-bold text-purple-400 mb-2">100+</div>
+                        <p class="text-gray-400 text-sm">Projects Completed</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-800/50 to-slate-700/30 border border-slate-700 rounded-xl p-6 backdrop-blur-sm hover:border-blue-500/50 transition-colors">
+                        <div class="text-4xl font-bold text-blue-400 mb-2">50+</div>
+                        <p class="text-gray-400 text-sm">Partners</p>
+                    </div>
+                    <div class="bg-gradient-to-br from-slate-800/50 to-slate-700/30 border border-slate-700 rounded-xl p-6 backdrop-blur-sm hover:border-purple-500/50 transition-colors">
+                        <div class="text-4xl font-bold text-purple-400 mb-2">98%</div>
+                        <p class="text-gray-400 text-sm">Satisfaction Rate</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-12 text-center">My Skills</h2>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Skill Card 1 -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl p-6 backdrop-blur-sm hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M10.5 1.5H9.5V.5h1v1zM5 3h10a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2zm0 1a1 1 0 00-1 1v10a1 1 0 001 1h10a1 1 0 001-1V5a1 1 0 00-1-1H5z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold">CAD 설계</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">고급 CAD 도구를 활용한 정밀한 배선 설계</p>
+                    <div class="w-full bg-slate-700/50 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-blue-500 to-blue-600 h-2 rounded-full" style="width: 95%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 2 -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl p-6 backdrop-blur-sm hover:border-purple-500/50 hover:shadow-xl hover:shadow-purple-500/10 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-purple-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-purple-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M11 3a1 1 0 10-2 0 1 1 0 002 0zM15.657 5.757a1 1 0 00-1.414-1.414L12 7.172V5a1 1 0 00-2 0v3a1 1 0 001 1h3a1 1 0 100-2h-2.172l2.657-2.657z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold">자동화</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">산업 자동화 시스템 배선 설계 및 최적화</p>
+                    <div class="w-full bg-slate-700/50 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-purple-500 to-purple-600 h-2 rounded-full" style="width: 92%"></div>
+                    </div>
+                </div>
+
+                <!-- Skill Card 3 -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl p-6 backdrop-blur-sm hover:border-blue-500/50 hover:shadow-xl hover:shadow-blue-500/10 transition-all duration-300">
+                    <div class="flex items-center gap-3 mb-4">
+                        <div class="w-10 h-10 bg-blue-500/20 rounded-lg flex items-center justify-center">
+                            <svg class="w-6 h-6 text-blue-400" fill="currentColor" viewBox="0 0 20 20">
+                                <path d="M5.5 13a3.5 3.5 0 01-.369-6.98 4 4 0 117.809-1.123 4.5 4.5 0 11-4.05 6.1h.002z"></path>
+                            </svg>
+                        </div>
+                        <h3 class="text-lg font-bold">품질 관리</h3>
+                    </div>
+                    <p class="text-gray-400 text-sm mb-4">고급 품질 검증 및 신뢰성 테스트</p>
+                    <div class="w-full bg-slate-700/50 rounded-full h-2">
+                        <div class="bg-gradient-to-r from-blue-500 to-cyan-600 h-2 rounded-full" style="width: 90%"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-900/50 border-y border-slate-800">
+        <div class="max-w-7xl mx-auto">
+            <h2 class="text-4xl font-bold mb-4 text-center">Projects</h2>
+            <p class="text-gray-400 text-center mb-16 max-w-2xl mx-auto">정밀하게 제작된 포트폴리오입니다. 사랑과 헌신으로 만든 프로젝트들입니다.</p>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Project Card 1 -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden backdrop-blur-sm hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/20 transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-40 bg-gradient-to-br from-blue-600 to-cyan-600 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-blue-500 to-blue-700 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white">자동화 시스템 배선</h3>
+                        <p class="text-gray-400 text-sm mb-4">자동차 부품 조립 라인용 고정밀 배선 하니스 설계 및 제작</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full border border-blue-500/30">CAD</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full border border-blue-500/30">설계</span>
+                            <span class="px-3 py-1 bg-blue-500/20 text-blue-300 text-xs rounded-full border border-blue-500/30">제작</span>
+                        </div>
+                        <a href="#" class="text-blue-400 hover:text-blue-300 font-semibold text-sm transition-colors">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 2 -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden backdrop-blur-sm hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-500/20 transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-40 bg-gradient-to-br from-purple-600 to-pink-600 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-purple-500 to-purple-700 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white">로봇 암 배선</h3>
+                        <p class="text-gray-400 text-sm mb-4">산업용 로봇 팔의 전기 배선 시스템 설계 및 신뢰성 검증</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full border border-purple-500/30">로봇</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full border border-purple-500/30">배선</span>
+                            <span class="px-3 py-1 bg-purple-500/20 text-purple-300 text-xs rounded-full border border-purple-500/30">검증</span>
+                        </div>
+                        <a href="#" class="text-purple-400 hover:text-purple-300 font-semibold text-sm transition-colors">자세히 보기 →</a>
+                    </div>
+                </div>
+
+                <!-- Project Card 3 -->
+                <div class="group bg-slate-800/50 border border-slate-700 rounded-xl overflow-hidden backdrop-blur-sm hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-500/20 transition-all duration-300 hover:-translate-y-2">
+                    <div class="h-40 bg-gradient-to-br from-emerald-600 to-teal-600 relative overflow-hidden">
+                        <div class="absolute inset-0 opacity-0 group-hover:opacity-100 bg-gradient-to-br from-emerald-500 to-emerald-700 transition-opacity duration-300"></div>
+                    </div>
+                    <div class="p-6">
+                        <h3 class="text-xl font-bold mb-2 text-white">재생에너지 시스템</h3>
+                        <p class="text-gray-400 text-sm mb-4">태양광 발전 시스템의 고전압 배선 하니스 최적화 설계</p>
+                        <div class="flex flex-wrap gap-2 mb-6">
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full border border-emerald-500/30">에너지</span>
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full border border-emerald-500/30">최적화</span>
+                            <span class="px-3 py-1 bg-emerald-500/20 text-emerald-300 text-xs rounded-full border border-emerald-500/30">친환경</span>
+                        </div>
+                        <a href="#" class="text-emerald-400 hover:text-emerald-300 font-semibold text-sm transition-colors">자세히 보기 →</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 bg-slate-950">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-4xl font-bold mb-8">Let start something greet together</h2>
+            <p class="text-gray-400 mb-16 text-lg">프로젝트에 대해 논의하고 싶으신가요? 언제든지 연락해주세요.</p>
+
+            <div class="bg-gradient-to-br from-slate-800/50 to-slate-900/50 border border-slate-700 rounded-2xl p-8 md:p-12 backdrop-blur-sm inline-block w-full md:w-auto hover:border-blue-500/50 transition-colors">
+                <p class="text-gray-400 mb-4 text-sm font-medium">이메일 주소</p>
+                <button id="email-btn" class="text-xl md:text-2xl font-bold text-blue-400 hover:text-blue-300 transition-colors cursor-pointer group">
+                    hyunho2289@gmail.com
+                    <svg class="w-5 h-5 inline-block ml-2 opacity-0 group-hover:opacity-100 transition-opacity" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path>
+                    </svg>
+                </button>
+                <p class="text-sm text-gray-500 mt-3">클릭하여 이메일 복사</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-800 text-center py-12 px-4">
+        <div class="max-w-6xl mx-auto">
+            <p class="text-gray-400 mb-4">&copy; 2026 이현호. All rights reserved.</p>
+            <p class="text-gray-500 text-sm">Wiring Harness 설계 전문가</p>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-4 right-4 bg-blue-600 text-white px-6 py-3 rounded-lg shadow-lg shadow-blue-500/50 hidden transition-all duration-300">
+        이메일 주소가 복사되었습니다!
+    </div>
+
+    <style>
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate-fade-in {
+            animation: fade-in 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+
+    <script>
+        // Navbar scroll effect
+        const navbar = document.getElementById('navbar');
+
+        window.addEventListener('scroll', () => {
+            const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
+
+            if (scrollTop > 50) {
+                navbar.classList.add('shadow-lg');
+                navbar.classList.add('shadow-blue-500/10');
+            } else {
+                navbar.classList.remove('shadow-lg');
+                navbar.classList.remove('shadow-blue-500/10');
+            }
+        });
+
+        // Mobile menu toggle
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Close mobile menu when link is clicked
+        const mobileMenuLinks = mobileMenu.querySelectorAll('a');
+        mobileMenuLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+            });
+        });
+
+        // Email copy functionality
+        const emailBtn = document.getElementById('email-btn');
+        const toast = document.getElementById('toast');
+
+        emailBtn.addEventListener('click', async () => {
+            const email = 'hyunho2289@gmail.com';
+
+            try {
+                await navigator.clipboard.writeText(email);
+
+                // Show toast
+                toast.classList.remove('hidden');
+                toast.classList.add('opacity-100');
+
+                // Hide toast after 3 seconds
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            } catch (err) {
+                console.error('Failed to copy email:', err);
+                // Fallback for older browsers
+                const textArea = document.createElement('textarea');
+                textArea.value = email;
+                document.body.appendChild(textArea);
+                textArea.select();
+                document.execCommand('copy');
+                document.body.removeChild(textArea);
+
+                toast.classList.remove('hidden');
+                setTimeout(() => {
+                    toast.classList.add('hidden');
+                }, 3000);
+            }
+        });
+
+        // Scroll animation with IntersectionObserver
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.animation = 'fade-in 0.8s ease-out forwards';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        // Observe cards for animation
+        document.querySelectorAll('[id*="projects"] .grid > div, [id*="skills"] .grid > div, [id*="about"] .grid > div').forEach(card => {
+            observer.observe(card);
+        });
+    </script>
+</body>
+</html>

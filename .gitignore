@@ -1,0 +1,28 @@
+# 운영체제
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+
+# 편집기/IDE
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+
+# Node.js (선택사항)
+node_modules/
+npm-debug.log
+yarn-error.log
+
+# 빌드 및 배포
+dist/
+build/
+.cache
+
+# 환경 변수
+.env
+.env.local
+
+# 기타
+*.log
